@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "required": ["meta", "risk_attention_flags", "weekly_summary", "sections", "recommended_next_action"],
+  "properties": {
+    "meta": { "type": "object", "properties": {
+      "analysis_date": { "type": "string" },
+      "conversation_span": { "type": "string" },
+      "model_used": { "type": "string" }
+    }},
+    "risk_attention_flags": { "$ref": "#/definitions/field_list" },
+    "weekly_summary": { "$ref": "#/definitions/field" },
+    "sections": { "type": "object", "properties": {
+      "nutrition_adherence": { "$ref": "#/definitions/field" },
+      "exercise_steps": { "$ref": "#/definitions/field" },
+      "sleep": { "$ref": "#/definitions/field" },
+      "water_intake": { "$ref": "#/definitions/field" },
+      "symptoms_stress": { "$ref": "#/definitions/field" },
+      "engagement_level": { "$ref": "#/definitions/field" },
+      "key_barriers": { "$ref": "#/definitions/field_list" },
+      "pending_actions": { "$ref": "#/definitions/field_list" }
+    }},
+    "recommended_next_action": { "$ref": "#/definitions/field" }
+  },
+  "definitions": {
+    "field": { "type": "object", "properties": {
+      "value": { "type": "string" },
+      "status": { "enum": ["confirmed_fact", "client_reported", "ai_inference", "missing_data"] },
+      "evidence": { "type": "array", "items": { "type": "string" } },
+      "confidence_note": { "type": "string" }
+    }},
+    "field_list": { "type": "array", "items": { "type": "object", "properties": {
+      "item": { "type": "string" },
+      "status": { "enum": ["confirmed_fact", "client_reported", "ai_inference", "missing_data"] },
+      "evidence": { "type": "array", "items": { "type": "string" } }
+    }}}
+  }
+}
